@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clínica Dental — Servicios y Consultas</title>
+  <style>
+    :root {
+      --bg-sidebar: #F7F9FA;
+      --bg-main: #FFFFFF;
+      --bg-soft: #F4F6F8;
+      --blue-primary: #0061FF;
+      --blue-hover: #004EC9;
+      --blue-band: #1F6FB2;
+      --green-badge: #2ECC71;
+      --text-primary: #1E1919;
+      --text-secondary: #5C6B7A;
+      --border-light: #E6E8EB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Barra lateral */
+    .sidebar {
+      width: 235px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-light);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--blue-primary);
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--blue-primary);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .nav-item {
+      font-size: 15px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: var(--blue-primary);
+      font-weight: 600;
+    }
+
+    .badge-nuevo {
+      background-color: var(--green-badge);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+
+    /* Contenedor principal */
+    .main-wrapper {
+      flex: 1;
+      padding: 24px 36px 52px;
+      max-width: 1180px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    /* Buscador con X y lupa */
+    .search-wrapper {
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      background: #fff;
+      overflow: hidden;
+      height: 46px;
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--blue-primary);
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 0 12px 0 18px;
+      font-size: 15px;
+      color: var(--text-primary);
+      background: transparent;
+    }
+
+    .btn-clear {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 19px;
+      cursor: pointer;
+      padding: 0 12px;
+      height: 100%;
+    }
+
+    .btn-clear.visible {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-clear:hover {
+      color: var(--text-primary);
+    }
+
+    .btn-search {
+      background: var(--bg-sidebar);
+      border: none;
+      border-left: 1px solid var(--border-light);
+      width: 56px;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .btn-search:hover {
+      background: #E9EEF2;
+    }
+
+    .btn-search svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .suggestions-box {
+      display: none;
+      position: absolute;
+      top: 50px;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .suggestions-box.active {
+      display: block;
+    }
+
+    .suggestion-item {
+      padding: 11px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #F2F4F7;
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover {
+      background: var(--bg-sidebar);
+      color: var(--blue-primary);
+    }
+
+    /* Interfaz modal al buscar una pregunta */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      max-width: 720px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+      display: grid;
+      grid-template-columns: 250px 1fr;
+    }
+
+    .modal-card.no-photo {
+      grid-template-columns: 1fr;
+    }
+
+    .modal-img-wrap {
+      background: var(--bg-soft);
+      min-height: 220px;
+    }
+
+    .modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .modal-tag {
+      font-size: 12px;
+      color: var(--blue-primary);
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--text-primary);
+    }
+
+    .modal-question {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .modal-answer {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #2B343D;
+    }
+
+    .modal-answer.not-found {
+      color: #B42318;
+      font-weight: 600;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    /* Estilo editorial con foto */
+    .editorial-section {
+      margin-bottom: 36px;
+    }
+
+    .editorial-heading {
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 24px;
+      line-height: 1.35;
+      max-width: 700px;
+      margin: 0 auto 28px;
+      color: var(--text-primary);
+    }
+
+    .two-col-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .feature-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .feature-sub {
+      font-size: 18px;
+      color: #8A96A3;
+      margin-bottom: 6px;
+      font-weight: 400;
+    }
+
+    .feature-copy {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #3A434C;
+    }
+
+    .feature-photo {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+
+    /* Franja azul con bloques alternados y múltiples imágenes */
+    .showcase-band {
+      background: linear-gradient(180deg, var(--blue-band) 0%, var(--blue-band) 160px, transparent 160px);
+      padding-top: 24px;
+      margin-bottom: 36px;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .showcase-media {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-card-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .showcase-card-body.alt-bg {
+      background: var(--bg-soft);
+    }
+
+    .showcase-card-title {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .showcase-card-desc {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    /* Galería de servicios en pantalla principal */
+    .services-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-card-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .service-card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .service-card-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .btn-blue {
+      background: var(--blue-primary);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .two-col-feature,
+      .showcase-grid,
+      .services-gallery,
+      .modal-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">+</div>
+      <span>Clínica Dental</span>
+    </div>
+    <ul class="nav-list">
+      <li class="nav-item active" onclick="consultarTexto('¿Qué otros servicios dentales ofrecen además de los tratamientos principales?')">Página principal</li>
+      <li class="nav-item" onclick="consultarTexto('¿Cuánto cuestan los implantes dentales?')">Implantes y Prótesis</li>
+      <li class="nav-item" onclick="consultarTexto('¿Cuál es el precio de una limpieza dental?')">Limpieza y Encías <span class="badge-nuevo">Nuevo</span></li>
+      <li class="nav-item" onclick="consultarTexto('¿Qué tipos de ortodoncia manejan (brackets metálicos, estéticos, alineadores invisibles)?')">Ortodoncia</li>
+      <li class="nav-item" onclick="consultarTexto('¿Qué es el diseño de sonrisa y qué procedimientos engloba?')">Diseño de Sonrisa</li>
+    </ul>
+  </aside>
+
+  <main class="main-wrapper">
+    <header class="topbar">
+      <h1 class="page-title">Servicios Odontológicos</h1>
+    </header>
+
+    <!-- Buscador -->
+    <div class="search-wrapper">
+      <form class="search-bar" id="formBuscador">
+        <input
+          type="text"
+          id="inputConsulta"
+          class="search-input"
+          placeholder="Escribe tu pregunta sobre nuestros servicios..."
+          autocomplete="off"
+          oninput="manejarEscritura()"
+          onfocus="manejarEscritura()"
+        />
+        <button
+          type="button"
+          id="btnBorrar"
+          class="btn-clear"
+          title="Borrar"
+          onclick="borrarTexto()"
+        >×</button>
+        <button type="submit" class="btn-search" title="Buscar">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </form>
+
+      <div class="suggestions-box" id="cajaSugerencias"></div>
+    </div>
+
+    <!-- Bloque superior con foto lateral -->
+    <section class="editorial-section">
+      <h2 class="editorial-heading">
+        Nuestra atención es tu bienestar: una solución confiable y clara para tu salud dental
+      </h2>
+
+      <div class="two-col-feature">
+        <div class="feature-text-group">
+          <div>
+            <h3 class="feature-sub">¿Molestia o duda dental? Te orientamos.</h3>
+            <p class="feature-copy">
+              Consulta información sobre implantes, limpieza dental, ortodoncia, prótesis, encías y estética dental directamente desde la barra de búsqueda.
+            </p>
+          </div>
+          <div>
+            <h3 class="feature-sub">¿Buscas respuestas claras? Así te atendemos.</h3>
+            <p class="feature-copy">
+              El buscador revisa las preguntas almacenadas del consultorio y muestra la respuesta correspondiente; si no manejamos el tema, te lo indica directamente.
+            </p>
+          </div>
+        </div>
+
+        <img
+          class="feature-photo"
+          src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80"
+          alt="Atención en consultorio dental"
+          onerror="this.style.display='none'"
+        />
+      </div>
+    </section>
+
+    <!-- Franja azul con bloques alternados -->
+    <section class="showcase-band">
+      <div class="showcase-grid">
+        <img
+          class="showcase-media"
+          src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80"
+          alt="Diagnóstico y revisión odontológica"
+          onerror="this.style.display='none'"
+        />
+        <div class="showcase-card-body">
+          <h3 class="showcase-card-title">Implantes y prótesis dentales</h3>
+          <p class="showcase-card-desc">
+            Resuelve dudas sobre costos, duración, anestesia, financiamiento y cuidados de implantes y prótesis fijas o removibles.
+          </p>
+          <button
+            type="button"
+            class="btn-blue"
+            onclick="consultarTexto('¿Cuánto cuestan los implantes dentales?')"
+          >Ver respuesta</button>
+        </div>
+
+        <div class="showcase-card-body alt-bg">
+          <h3 class="showcase-card-title">Limpieza y salud de encías</h3>
+          <p class="showcase-card-desc">
+            Conoce cada cuánto realizar una limpieza profesional, cómo prevenir el sarro y cuándo acudir por sangrado de encías o gingivitis.
+          </p>
+          <button
+            type="button"
+            class="btn-blue"
+            onclick="consultarTexto('¿Cada cuánto tiempo se recomienda realizar una limpieza dental profesional?')"
+          >Ver respuesta</button>
+        </div>
+        <img
+          class="showcase-media"
+          src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80"
+          alt="Higiene y cuidado dental"
+          onerror="this.style.display='none'"
+        />
+      </div>
+    </section>
+
+    <!-- Varias tarjetas de servicios con imágenes del tema -->
+    <section class="services-gallery">
+      <article class="service-card">
+        <img
+          src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80"
+          alt="Ortodoncia y alineación dental"
+          onerror="this.style.display='none'"
+        />
+        <div class="service-card-content">
+          <div>
+            <h3 class="service-card-title">Ortodoncia</h3>
+            <p class="service-card-text">Brackets metálicos, estéticos y alineadores transparentes.</p>
+          </div>
+          <button
+            type="button"
+            class="btn-blue"
+            onclick="consultarTexto('¿Qué tipos de ortodoncia manejan (brackets metálicos, estéticos, alineadores invisibles)?')"
+          >Consultar</button>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img
+          src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=800&q=80"
+          alt="Estética y diseño de sonrisa"
+          onerror="this.style.display='none'"
+        />
+        <div class="service-card-content">
+          <div>
+            <h3 class="service-card-title">Diseño de sonrisa</h3>
+            <p class="service-card-text">Simulación previa, carillas y armonía dental personalizada.</p>
+          </div>
+          <button
+            type="button"
+            class="btn-blue"
+            onclick="consultarTexto('¿Qué es el diseño de sonrisa y qué procedimientos engloba?')"
+          >Consultar</button>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img
+          src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80"
+          alt="Rehabilitación y urgencias dentales"
+          onerror="this.style.display='none'"
+        />
+        <div class="service-card-content">
+          <div>
+            <h3 class="service-card-title">Rehabilitación y urgencias</h3>
+            <p class="service-card-text">Reconstrucción dental, extracciones y atención de molestias.</p>
+          </div>
+          <button
+            type="button"
+            class="btn-blue"
+            onclick="consultarTexto('¿Realizan extracciones de muelas del juicio o atienden urgencias dentales?')"
+          >Consultar</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Ventana modal que se abre al buscar una pregunta -->
+  <div class="modal-backdrop" id="modalRespuesta" onclick="cerrarModalFondo(event)">
+    <div class="modal-card" id="tarjetaModal">
+      <div class="modal-img-wrap" id="cajaImagenModal">
+        <img id="imagenModal" src="" alt="Imagen relacionada con la consulta" />
+      </div>
+      <div class="modal-content">
+        <div>
+          <div class="modal-header">
+            <span class="modal-tag" id="etiquetaModal">Resultado de consulta</span>
+            <button type="button" class="modal-close" onclick="cerrarModal()" title="Cerrar">×</button>
+          </div>
+          <h3 class="modal-question" id="preguntaModal"></h3>
+          <p class="modal-answer" id="respuestaModal"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="cerrarModal()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let catalogoPreguntas = [];
+    const input = document.getElementById("inputConsulta");
+    const btnBorrar = document.getElementById("btnBorrar");
+    const cajaSugerencias = document.getElementById("cajaSugerencias");
+    const modalBackdrop = document.getElementById("modalRespuesta");
+    const tarjetaModal = document.getElementById("tarjetaModal");
+
+    const imagenesPorTema = {
+      implante: "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=800&q=80",
+      limpieza: "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80",
+      ortodoncia: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80",
+      protesis: "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=800&q=80",
+      encia: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80",
+      sonrisa: "https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=800&q=80",
+      general: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80"
+    };
+
+    function normalizar(texto) {
+      return texto
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function obtenerImagenPorTema(preguntaTexto) {
+      const t = normalizar(preguntaTexto);
+      if (t.includes("implante") || t.includes("puente")) return imagenesPorTema.implante;
+      if (t.includes("limpieza") || t.includes("sarro") || t.includes("blanqueamiento")) return imagenesPorTema.limpieza;
+      if (t.includes("ortodoncia") || t.includes("bracket") || t.includes("alineador")) return imagenesPorTema.ortodoncia;
+      if (t.includes("protesis") || t.includes("rehabilitacion")) return imagenesPorTema.protesis;
+      if (t.includes("encia") || t.includes("gingivitis") || t.includes("periodon")) return imagenesPorTema.encia;
+      if (t.includes("sonrisa") || t.includes("carilla")) return imagenesPorTema.sonrisa;
+      return imagenesPorTema.general;
+    }
+
+    async function cargarCatalogo() {
+      try {
+        const res = await fetch("/api/preguntas");
+        catalogoPreguntas = await res.json();
+      } catch (e) {
+        catalogoPreguntas = [];
+      }
+    }
+
+    function manejarEscritura() {
+      const valor = input.value;
+      btnBorrar.classList.toggle("visible", valor.length > 0);
+
+      const filtro = normalizar(valor).trim();
+      if (!filtro) {
+        cajaSugerencias.classList.remove("active");
+        cajaSugerencias.innerHTML = "";
+        return;
+      }
+
+      const coincidencias = catalogoPreguntas
+        .filter(item => normalizar(item.pregunta).includes(filtro))
+        .slice(0, 6);
+
+      if (coincidencias.length === 0) {
+        cajaSugerencias.classList.remove("active");
+        cajaSugerencias.innerHTML = "";
+        return;
+      }
+
+      cajaSugerencias.innerHTML = "";
+      coincidencias.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "suggestion-item";
+        div.innerHTML = `<span>🔍</span><span>${item.pregunta}</span>`;
+        div.onclick = () => {
+          input.value = item.pregunta;
+          btnBorrar.classList.add("visible");
+          cajaSugerencias.classList.remove("active");
+          consultarTexto(item.pregunta);
+        };
+        cajaSugerencias.appendChild(div);
+      });
+
+      cajaSugerencias.classList.add("active");
+    }
+
+    function borrarTexto() {
+      input.value = "";
+      btnBorrar.classList.remove("visible");
+      cajaSugerencias.classList.remove("active");
+      cajaSugerencias.innerHTML = "";
+      input.focus();
+    }
+
+    function cerrarModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    function cerrarModalFondo(event) {
+      if (event.target === modalBackdrop) {
+        cerrarModal();
+      }
+    }
+
+    async function consultarTexto(texto) {
+      const consulta = (texto ?? input.value).trim();
+      cajaSugerencias.classList.remove("active");
+
+      if (!consulta) return;
+
+      input.value = consulta;
+      btnBorrar.classList.add("visible");
+
+      const res = await fetch("/api/preguntar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pregunta: consulta })
+      });
+      const data = await res.json();
+
+      const etiqueta = document.getElementById("etiquetaModal");
+      const preguntaEl = document.getElementById("preguntaModal");
+      const respuestaEl = document.getElementById("respuestaModal");
+      const cajaImg = document.getElementById("cajaImagenModal");
+      const imgEl = document.getElementById("imagenModal");
+
+      preguntaEl.textContent = consulta;
+
+      if (data.encontrada) {
+        tarjetaModal.classList.remove("no-photo");
+        cajaImg.style.display = "block";
+        imgEl.onerror = () => { cajaImg.style.display = "none"; };
+        imgEl.src = obtenerImagenPorTema(data.preguntaCoincidente || consulta);
+
+        etiqueta.textContent = `Coincidencia ${(data.confianza * 100).toFixed(0)}% · ${data.preguntaCoincidente}`;
+        respuestaEl.className = "modal-answer";
+        respuestaEl.textContent = data.respuesta;
+      } else {
+        tarjetaModal.classList.add("no-photo");
+        cajaImg.style.display = "none";
+        etiqueta.textContent = "Sin coincidencia en el catálogo";
+        respuestaEl.className = "modal-answer not-found";
+        respuestaEl.textContent = data.respuesta;
+      }
+
+      modalBackdrop.classList.add("open");
+    }
+
+    document.getElementById("formBuscador").addEventListener("submit", e => {
+      e.preventDefault();
+      consultarTexto(input.value);
+    });
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".search-wrapper")) {
+        cajaSugerencias.classList.remove("active");
+      }
+    });
+
+    cargarCatalogo();
+  </script>
+</body>
+</html>

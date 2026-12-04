@@ -1,0 +1,137 @@
+[
+  {
+    "id": 37,
+    "pregunta": "¿Es normal que me sangren las encías al cepillarme o necesito periodoncia?",
+    "tokens": [
+      "normal",
+      "que",
+      "me",
+      "sangren",
+      "encias",
+      "cepillarme",
+      "necesito",
+      "periodoncia"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 21,
+    "pregunta": "¿Cómo se realiza el diagnóstico para iniciar una rehabilitación oral?",
+    "tokens": [
+      "como",
+      "realiza",
+      "diagnostico",
+      "iniciar",
+      "rehabilitacion",
+      "oral"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 2,
+    "pregunta": "¿Duele el procedimiento para colocar un implante dental?",
+    "tokens": [
+      "duele",
+      "procedimiento",
+      "colocar",
+      "implante",
+      "dental"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 13,
+    "pregunta": "¿La limpieza dental incluye algún tipo de blanqueamiento?",
+    "tokens": [
+      "limpieza",
+      "dental",
+      "incluye",
+      "algun",
+      "tipo",
+      "blanqueamiento"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 38,
+    "pregunta": "¿Qué es la gingivitis y cómo se trata en el consultorio?",
+    "tokens": [
+      "que",
+      "gingivitis",
+      "como",
+      "trata",
+      "consultorio"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 22,
+    "pregunta": "¿Qué tipos de ortodoncia manejan (brackets metálicos, estéticos, alineadores invisibles)?",
+    "tokens": [
+      "que",
+      "tipos",
+      "ortodoncia",
+      "manejan",
+      "brackets",
+      "metalicos",
+      "esteticos",
+      "alineadores",
+      "invisibles"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 30,
+    "pregunta": "¿Cuánto cuesta una prótesis dental total o parcial?",
+    "tokens": [
+      "cuanto",
+      "cuesta",
+      "protesis",
+      "dental",
+      "total",
+      "parcial"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 26,
+    "pregunta": "¿Duele cuando ajustan los brackets mes a mes?",
+    "tokens": [
+      "duele",
+      "cuando",
+      "ajustan",
+      "brackets",
+      "mes",
+      "mes"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 50,
+    "pregunta": "¿Realizan extracciones de muelas del juicio o atienden urgencias dentales?",
+    "tokens": [
+      "realizan",
+      "extracciones",
+      "muelas",
+      "juicio",
+      "atienden",
+      "urgencias",
+      "dentales"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 35,
+    "pregunta": "¿Cuál es la diferencia principal entre una prótesis fija y una removible?",
+    "tokens": [
+      "cual",
+      "diferencia",
+      "principal",
+      "entre",
+      "protesis",
+      "fija",
+      "removible"
+    ],
+    "dominio": "servicios"
+  }
+]

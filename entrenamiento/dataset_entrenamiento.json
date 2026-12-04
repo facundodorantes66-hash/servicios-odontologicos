@@ -1,0 +1,541 @@
+[
+  {
+    "id": 16,
+    "pregunta": "¿Qué problemas dentales se solucionan con la rehabilitación oral?",
+    "tokens": [
+      "que",
+      "problemas",
+      "dentales",
+      "solucionan",
+      "rehabilitacion",
+      "oral"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 31,
+    "pregunta": "¿Cómo debo limpiar y dar mantenimiento a mi prótesis dental en casa?",
+    "tokens": [
+      "como",
+      "debo",
+      "limpiar",
+      "dar",
+      "mantenimiento",
+      "mi",
+      "protesis",
+      "dental",
+      "casa"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 39,
+    "pregunta": "¿Qué es la periodontitis y cuáles son sus riesgos para la salud dental?",
+    "tokens": [
+      "que",
+      "periodontitis",
+      "cuales",
+      "riesgos",
+      "salud",
+      "dental"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 17,
+    "pregunta": "¿Cuánto tiempo toma completar un tratamiento de rehabilitación oral?",
+    "tokens": [
+      "cuanto",
+      "tiempo",
+      "toma",
+      "completar",
+      "tratamiento",
+      "rehabilitacion",
+      "oral"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 6,
+    "pregunta": "¿Qué diferencia hay entre un puente dental y un implante dental?",
+    "tokens": [
+      "que",
+      "diferencia",
+      "hay",
+      "entre",
+      "puente",
+      "dental",
+      "implante",
+      "dental"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 42,
+    "pregunta": "¿Cada cuánto tiempo debo revisar mis encías con el especialista en periodoncia?",
+    "tokens": [
+      "cada",
+      "cuanto",
+      "tiempo",
+      "debo",
+      "revisar",
+      "mis",
+      "encias",
+      "especialista",
+      "periodoncia"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 27,
+    "pregunta": "¿Qué debo hacer si se me cae o se afloja un bracket?",
+    "tokens": [
+      "que",
+      "debo",
+      "hacer",
+      "si",
+      "me",
+      "cae",
+      "afloja",
+      "bracket"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 11,
+    "pregunta": "¿Es dolorosa la limpieza dental?",
+    "tokens": [
+      "dolorosa",
+      "limpieza",
+      "dental"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 23,
+    "pregunta": "¿A qué edad es recomendable que los niños comiencen con la ortodoncia?",
+    "tokens": [
+      "que",
+      "edad",
+      "recomendable",
+      "que",
+      "ninos",
+      "comiencen",
+      "ortodoncia"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 33,
+    "pregunta": "¿Cuánto tardan en fabricar y entregar una prótesis dental personalizada?",
+    "tokens": [
+      "cuanto",
+      "tardan",
+      "fabricar",
+      "entregar",
+      "protesis",
+      "dental",
+      "personalizada"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 14,
+    "pregunta": "¿Qué cuidados debo seguir después de hacerme una limpieza dental?",
+    "tokens": [
+      "que",
+      "cuidados",
+      "debo",
+      "seguir",
+      "despues",
+      "hacerme",
+      "limpieza",
+      "dental"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 45,
+    "pregunta": "¿Cuánto cuesta un diseño de sonrisa completo?",
+    "tokens": [
+      "cuanto",
+      "cuesta",
+      "diseno",
+      "sonrisa",
+      "completo"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 12,
+    "pregunta": "¿Cuánto dura una sesión de limpieza dental en el consultorio?",
+    "tokens": [
+      "cuanto",
+      "dura",
+      "sesion",
+      "limpieza",
+      "dental",
+      "consultorio"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 10,
+    "pregunta": "¿La limpieza dental remueve todo el sarro acumulado?",
+    "tokens": [
+      "limpieza",
+      "dental",
+      "remueve",
+      "todo",
+      "sarro",
+      "acumulado"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 34,
+    "pregunta": "¿Qué pasa si mi prótesis dental se rompe o se afloja con el uso?",
+    "tokens": [
+      "que",
+      "pasa",
+      "si",
+      "mi",
+      "protesis",
+      "dental",
+      "rompe",
+      "afloja",
+      "uso"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 8,
+    "pregunta": "¿Cada cuánto tiempo se recomienda realizar una limpieza dental profesional?",
+    "tokens": [
+      "cada",
+      "cuanto",
+      "tiempo",
+      "recomienda",
+      "realizar",
+      "limpieza",
+      "dental",
+      "profesional"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 24,
+    "pregunta": "¿Cuánto dura en promedio un tratamiento de ortodoncia?",
+    "tokens": [
+      "cuanto",
+      "dura",
+      "promedio",
+      "tratamiento",
+      "ortodoncia"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 18,
+    "pregunta": "¿Qué procedimientos específicos incluye una rehabilitación oral?",
+    "tokens": [
+      "que",
+      "procedimientos",
+      "especificos",
+      "incluye",
+      "rehabilitacion",
+      "oral"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 4,
+    "pregunta": "¿Cuánto tiempo dura un implante dental en la boca?",
+    "tokens": [
+      "cuanto",
+      "tiempo",
+      "dura",
+      "implante",
+      "dental",
+      "boca"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 1,
+    "pregunta": "¿Cuánto cuestan los implantes dentales?",
+    "tokens": [
+      "cuanto",
+      "cuestan",
+      "implantes",
+      "dentales"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 49,
+    "pregunta": "¿Qué otros servicios dentales ofrecen además de los tratamientos principales?",
+    "tokens": [
+      "que",
+      "otros",
+      "servicios",
+      "dentales",
+      "ofrecen",
+      "ademas",
+      "tratamientos",
+      "principales"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 46,
+    "pregunta": "¿Puedo ver una simulación previa de cómo quedará mi diseño de sonrisa?",
+    "tokens": [
+      "puedo",
+      "ver",
+      "simulacion",
+      "previa",
+      "como",
+      "quedara",
+      "mi",
+      "diseno",
+      "sonrisa"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 25,
+    "pregunta": "¿Cuánto cuesta la ortodoncia o los brackets?",
+    "tokens": [
+      "cuanto",
+      "cuesta",
+      "ortodoncia",
+      "brackets"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 3,
+    "pregunta": "¿En qué consiste exactamente el tratamiento de implantes dentales?",
+    "tokens": [
+      "que",
+      "consiste",
+      "exactamente",
+      "tratamiento",
+      "implantes",
+      "dentales"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 40,
+    "pregunta": "¿En qué consiste un raspado y alisado radicular (tratamiento periodontal)?",
+    "tokens": [
+      "que",
+      "consiste",
+      "raspado",
+      "alisado",
+      "radicular",
+      "tratamiento",
+      "periodontal"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 9,
+    "pregunta": "¿Cuál es el precio de una limpieza dental?",
+    "tokens": [
+      "cual",
+      "precio",
+      "limpieza",
+      "dental"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 41,
+    "pregunta": "¿Duele el tratamiento para las encías?",
+    "tokens": [
+      "duele",
+      "tratamiento",
+      "encias"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 7,
+    "pregunta": "¿Tienen opciones de financiamiento o meses sin intereses para implantes dentales?",
+    "tokens": [
+      "tienen",
+      "opciones",
+      "financiamiento",
+      "meses",
+      "sin",
+      "intereses",
+      "implantes",
+      "dentales"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 43,
+    "pregunta": "¿Qué es el diseño de sonrisa y qué procedimientos engloba?",
+    "tokens": [
+      "que",
+      "diseno",
+      "sonrisa",
+      "que",
+      "procedimientos",
+      "engloba"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 36,
+    "pregunta": "¿Qué padecimientos trata la periodoncia?",
+    "tokens": [
+      "que",
+      "padecimientos",
+      "trata",
+      "periodoncia"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 48,
+    "pregunta": "¿Cuánto tiempo se mantienen los resultados de un diseño de sonrisa?",
+    "tokens": [
+      "cuanto",
+      "tiempo",
+      "mantienen",
+      "resultados",
+      "diseno",
+      "sonrisa"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 20,
+    "pregunta": "¿Cuáles son los principales beneficios de la rehabilitación oral?",
+    "tokens": [
+      "cuales",
+      "principales",
+      "beneficios",
+      "rehabilitacion",
+      "oral"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 32,
+    "pregunta": "¿Las prótesis dentales se sienten naturales al masticar los alimentos?",
+    "tokens": [
+      "protesis",
+      "dentales",
+      "sienten",
+      "naturales",
+      "masticar",
+      "alimentos"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 19,
+    "pregunta": "Necesito reconstruir varios dientes dañados, ¿entra en la categoría de rehabilitación oral?",
+    "tokens": [
+      "necesito",
+      "reconstruir",
+      "varios",
+      "dientes",
+      "danados",
+      "entra",
+      "categoria",
+      "rehabilitacion",
+      "oral"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 47,
+    "pregunta": "¿El diseño de sonrisa daña o desgasta mis dientes naturales?",
+    "tokens": [
+      "diseno",
+      "sonrisa",
+      "dana",
+      "desgasta",
+      "mis",
+      "dientes",
+      "naturales"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 29,
+    "pregunta": "¿Qué tipos de prótesis dentales existen (fijas y removibles)?",
+    "tokens": [
+      "que",
+      "tipos",
+      "protesis",
+      "dentales",
+      "existen",
+      "fijas",
+      "removibles"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 44,
+    "pregunta": "¿Se utilizan carillas dentales durante un diseño de sonrisa?",
+    "tokens": [
+      "utilizan",
+      "carillas",
+      "dentales",
+      "durante",
+      "diseno",
+      "sonrisa"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 28,
+    "pregunta": "¿Los alineadores transparentes son igual de efectivos que los brackets tradicionales?",
+    "tokens": [
+      "alineadores",
+      "transparentes",
+      "igual",
+      "efectivos",
+      "que",
+      "brackets",
+      "tradicionales"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 5,
+    "pregunta": "¿Cómo sé si soy un candidato apto para recibir implantes dentales?",
+    "tokens": [
+      "como",
+      "si",
+      "soy",
+      "candidato",
+      "apto",
+      "recibir",
+      "implantes",
+      "dentales"
+    ],
+    "dominio": "servicios"
+  },
+  {
+    "id": 15,
+    "pregunta": "¿Qué es la rehabilitación oral y a quién está dirigida?",
+    "tokens": [
+      "que",
+      "rehabilitacion",
+      "oral",
+      "quien",
+      "esta",
+      "dirigida"
+    ],
+    "dominio": "servicios"
+  }
+]
